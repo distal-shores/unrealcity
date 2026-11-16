@@ -112,6 +112,52 @@ footer.site-footer {
     color: white;
   }
 }
+.policy-nav {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.75rem;
+  text-align: right;
+}
+.policy-nav-title {
+  margin: 0 0 0.35rem;
+  color: white;
+  font-size: 1rem;
+}
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a,
+  a:visited {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: $offwhite;
+  }
+}
+.site-footer a.u-email,
+.site-footer a.u-email:visited {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.site-footer a.u-email:hover,
+.site-footer a.u-email:focus-visible {
+  color: $offwhite;
+}
+.site-footer .adornment-img {
+  opacity: 0.25;
+}
 .post-title {
   font-family: "cc-thismanthismonster-var", sans-serif;
 }
