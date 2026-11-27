@@ -94,3 +94,30 @@
     outline-offset: 5px;
   }
 }
+
+.ticket-reminder {
+  margin-top: 2rem;
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-family: "cc-thismanthismonster-var", sans-serif;
+  }
+
+  .ticket-reminder-form {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ticket-reminder h2,
+  .ticket-reminder p {
+    text-align: center;
+  }
+
+  .ticket-reminder .ticket-reminder-form {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center !important;
+  }
+}

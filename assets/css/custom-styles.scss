@@ -164,6 +164,102 @@ footer.site-footer {
 .wrapper.wide {
   max-width: calc(1200px - (30px * 2));
 }
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 0 clamp(1.5rem, 5vw, 4rem);
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 520px;
+
+    .home-announcement h1 {
+      font-size: clamp(1.75rem, 7vw, 2.5rem);
+      white-space: normal;
+    }
+
+    .home-reminder-form {
+      width: 100%;
+      max-width: 420px;
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center !important;
+    }
+  }
+}
+.home-poster-wrap {
+  text-align: center;
+}
+.home-poster {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  border: 5px solid $offwhite;
+  box-shadow: 0 10px 32px rgba($black, 0.18);
+
+  @media (max-width: 700px) {
+    max-width: none;
+  }
+}
+.home-announcement {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+
+  h1 {
+    margin: 0 0 1.25rem;
+    font-family: "cc-thismanthismonster-var", sans-serif;
+    font-size: clamp(1rem, 1.9vw, 1.9rem);
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+
+  h1 time {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
+.home-kicker {
+  margin: 0 0 0.75rem;
+  color: darken($teal, 20%);
+  font-family: "ccmeanwhile", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.home-reminder-copy {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+.about-newsletter {
+  margin: 2rem 0;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-family: "cc-thismanthismonster-var", sans-serif;
+  }
+}
+@media (max-width: 700px) {
+  .about-newsletter h2 {
+    text-align: center;
+  }
+
+  .about-newsletter-form {
+    width: 100%;
+    max-width: 420px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center !important;
+  }
+}
 #fest_poster {
   border: 5px solid $offwhite;
 }
@@ -813,4 +909,3 @@ footer.site-footer {
 
 @import "press";
 @import "tickets";
-@import "newsletter-signup";

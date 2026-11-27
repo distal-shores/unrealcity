@@ -1,4 +1,5 @@
-{% assign events = site.data.events | sort: 'date' %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign events = site.data.events | where_exp: 'event', 'event.date >= today' | sort: 'date' %}
 <div class="tickets-archive">
     {% for event in events %}
     {% assign event_date = event.date | date: '%B %-d, %Y' %}
@@ -28,6 +29,6 @@
         </a>
     </article>
     {% else %}
-    <p>There are no events listed yet. Check back soon for tickets.</p>
+    <p>{{ site.data.settings.no_upcoming_events_message | escape }}</p>
     {% endfor %}
 </div>

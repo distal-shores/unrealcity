@@ -3,12 +3,23 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom-styles.css' | relative_url }}">
 <link rel="stylesheet" href="https://use.typekit.net/mxx0cdw.css">
 <link rel="icon" href="{{ '/favicon.png' }}" type="image/png">
-<!-- MailerLite Universal -->
+<!-- Sender Universal -->
 <script>
-    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-    ml('account', '1967693');
+    (function (s, e, n, d, er) {
+        s['Sender'] = er;
+        s[er] = s[er] || function () {
+            (s[er].q = s[er].q || []).push(arguments)
+        }, s[er].l = 1 * new Date();
+        s[er].on = function(event, callback) {
+            s[er].listeners = s[er].listeners || {};
+            (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+        };
+        var a = e.createElement(n),
+            m = e.getElementsByTagName(n)[0];
+        a.async = 1;
+        a.src = d;
+        m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+    sender('278366b4327462');
 </script>
-<!-- End MailerLite Universal -->
+<!-- End Sender Universal -->
