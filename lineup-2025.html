@@ -1,15 +1,16 @@
 ---
 layout: default
-title: 2025 Bands
-permalink: /bands-2025/
-page_id: "bands_2025"
+title: 2025 Lineup
+permalink: /lineup-2025/
+page_id: "lineup_2025"
 wide: true
 ---
 
+{% assign archive_lineup = site.collections | where: "label", "lineup-2025" | first %}
 <div class="container">
     <div class="row gap-3 justify-content-center" id="band-container">
         <!-- Display headliner bands first -->
-        {% for band in site["bands-2025"] %}
+        {% for band in archive_lineup.docs %}
             {% if band.headliner %}
                 <div class="band-card col-md-6 mb-4" style="background-image:url('/assets/img/band_photos/2025/{{ band.img }}.jpg');">
                     <img class="band-frame" src="/assets/img/band_frame.png" />
@@ -20,9 +21,9 @@ wide: true
         {% endfor %}
 
         <!-- Then display the remaining bands -->
-        {% for band in site["bands-2025"] %}
+        {% for band in archive_lineup.docs %}
             {% unless band.headliner %}
-                <div class="band-card col-md-6 mb-4" style="background-image:url('/assets/img/band_photos/{{ band.img }}.jpg');">
+                <div class="band-card col-md-6 mb-4" style="background-image:url('/assets/img/band_photos/2025/{{ band.img }}.jpg');">
                     <img class="band-frame" src="/assets/img/band_frame.png" />
                     <h2 class="band-name">{{ band.name }}</h2>
                     <a href="{{ band.url }}" class="band-link"></a>

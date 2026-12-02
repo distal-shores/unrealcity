@@ -1,24 +1,68 @@
 <header class="site-header" role="banner">
 {%- include banner-announce.html -%}
-    <div class="wrapper d-flex align-items-center justify-content-between">
+    <div class="site-header-inner d-flex px-5 align-items-center justify-content-between">
         {%- assign default_paths = site.pages | map: "path" -%}
         {%- assign page_paths = site.header_pages | default: default_paths -%}
-        <a class="site-title" href="{{ '/' | relative_url }}"><img class="logo" src="{{ '/assets/img/logo_for_header.png' | relative_url }}" /></a>
+        <a class="site-title" href="{{ '/' | relative_url }}">
+            <img class="logo" src="{{ '/assets/img/logo_for_header.png' | relative_url }}" alt="Unreal City Music Festival" />
+            <img class="logo-bang" src="{{ '/assets/img/uc3_bang_1.png' | relative_url }}" alt="" aria-hidden="true" />
+        </a>
 
-        <nav class="site-nav ms-auto">
-            <ul class="nav">
-                <li class="nav-item me-0 me-sm-4">
-                    <a class="page-link me-md-3{% if page.page_id == 'tickets' %} active{% endif %}" href="{{ '/tickets/' | relative_url }}"{% if page.page_id == 'tickets' %} aria-current="page"{% endif %}>Tickets</a>
+        <nav class="site-nav">
+            <ul class="nav site-nav-primary">
+                <li class="nav-item">
+                    <a class="page-link" href="/lineup">Lineup</a>
                 </li>
-                <li class="nav-item me-0 me-sm-4">
-                    <a class="page-link me-md-3" href="/about">About</a>
+                <li class="nav-item">
+                    <a class="page-link" href="/schedule">Schedule</a>
                 </li>
-                <li class="nav-item me-0 me-sm-4">
-                    <a class="page-link me-md-3" href="/press">Press</a>
+                <li class="nav-item nav-menu-item info-nav-item">
+                    <span class="page-link nav-menu-label" tabindex="0" aria-expanded="false" aria-controls="desktop-info-menu">Info</span>
+                    <ul class="site-nav-secondary" id="desktop-info-menu" aria-label="Info links">
+                        <li><a class="page-link info-submenu-link" href="/about">About</a></li>
+                        <li><a class="page-link info-submenu-link" href="/faq">FAQ</a></li>
+                        <li><a class="page-link info-submenu-link" href="/press">Press</a></li>
+                    </ul>
                 </li>
-                <li class="nav-item me-0 me-sm-4">
-                    <a class="page-link page-link me-md-3" href="/faq">FAQ</a>
+                <li class="nav-item nav-menu-item archive-nav-item">
+                    <span class="page-link nav-menu-label" tabindex="0" aria-expanded="false" aria-controls="desktop-archive-menu">Archive</span>
+                    <ul class="site-nav-secondary" id="desktop-archive-menu" aria-label="Archive links">
+                        <li><a class="page-link info-submenu-link" href="/lineup-2025/">2025 Lineup</a></li>
+                        <li><a class="page-link info-submenu-link" href="/lineup-2026/">2026 Lineup</a></li>
+                    </ul>
                 </li>
+                <li class="nav-item tickets-nav-item">
+                    <a class="page-link tickets-cta{% if page.page_id == 'tickets' %} active{% endif %}" href="{{ '/tickets/' | relative_url }}"{% if page.page_id == 'tickets' %} aria-current="page"{% endif %}>Tickets</a>
+                </li>
+            </ul>
+        </nav>
+
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+            <ul class="mobile-menu-list">
+                <li><a class="page-link" href="/lineup">Lineup</a></li>
+                <li><a class="page-link" href="/schedule">Schedule</a></li>
+                <li class="mobile-menu-group">
+                    <span class="mobile-menu-group-heading">Info</span>
+                    <ul class="mobile-menu-submenu" aria-label="Info links">
+                        <li><a class="page-link info-submenu-link" href="/about">About</a></li>
+                        <li><a class="page-link info-submenu-link" href="/faq">FAQ</a></li>
+                        <li><a class="page-link info-submenu-link" href="/press">Press</a></li>
+                    </ul>
+                </li>
+                <li class="mobile-menu-group">
+                    <span class="mobile-menu-group-heading">Archive</span>
+                    <ul class="mobile-menu-submenu" aria-label="Archive links">
+                        <li><a class="page-link info-submenu-link" href="/lineup-2025/">2025 Lineup</a></li>
+                        <li><a class="page-link info-submenu-link" href="/lineup-2026/">2026 Lineup</a></li>
+                    </ul>
+                </li>
+                <li><a class="page-link tickets-cta{% if page.page_id == 'tickets' %} active{% endif %}" href="{{ '/tickets/' | relative_url }}"{% if page.page_id == 'tickets' %} aria-current="page"{% endif %}>Tickets</a></li>
             </ul>
         </nav>
     </div>

@@ -1,5 +1,5 @@
-// Bands genre filter configuration.
-// This file is loaded only on `/bands/` and is safe to edit without touching the filter logic.
+// Lineup genre filter configuration.
+// This file is loaded only on `/lineup/` and is safe to edit without touching the filter logic.
 //
 // Notes:
 // - `manualGroups` is the most reliable way to merge genres.
@@ -7,7 +7,7 @@
 // - `aliases` is for exact regex-based canonicalization.
 //
 // Example:
-// window.UNREAL_CITY_BANDS_GENRE_FILTER_CONFIG = {
+// window.UNREAL_CITY_LINEUP_GENRE_FILTER_CONFIG = {
 //   fuzzy: { threshold: 0.78 },
 //   manualGroups: {
 //     'indie-rock': ['indie', 'indie rock'],
@@ -15,5 +15,5 @@
 //   },
 // };
 
-window.UNREAL_CITY_BANDS_GENRE_FILTER_CONFIG = window.UNREAL_CITY_BANDS_GENRE_FILTER_CONFIG || {};
+window.UNREAL_CITY_LINEUP_GENRE_FILTER_CONFIG = window.UNREAL_CITY_LINEUP_GENRE_FILTER_CONFIG || {};
 

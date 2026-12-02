@@ -60,11 +60,11 @@
     return out;
   };
 
-  // Optional override hook (no-op unless you define it on the Bands page):
-  // window.UNREAL_CITY_BANDS_GENRE_FILTER_CONFIG = { fuzzy: { threshold: 0.9 } }
+  // Optional override hook for the Lineup page:
+  // window.UNREAL_CITY_LINEUP_GENRE_FILTER_CONFIG = { fuzzy: { threshold: 0.9 } }
   const CONFIG = deepMerge(
     DEFAULT_CONFIG,
-    window.UNREAL_CITY_BANDS_GENRE_FILTER_CONFIG || null,
+    window.UNREAL_CITY_LINEUP_GENRE_FILTER_CONFIG || null,
   );
 
   const CANONICAL_LABEL = new Map(Object.entries(CONFIG.labelOverrides || {}));

@@ -1,11 +1,13 @@
 ---
 layout: page
-title: Bands
-permalink: /bands/
-page_id: "bands"
+title: Lineup
+permalink: /lineup/
+page_id: "lineup"
 wide: true
 ---
 
+{% assign lineup_entries = site.lineup %}
+{% if lineup_entries.size > 0 %}
 <div class="container">
     <div class="band-filter-bar">
         <label for="band-genre-filter" class="band-filter-label">Filter by genre</label>
@@ -13,10 +15,10 @@ wide: true
             <option value="">All genres</option>
         </select>
     </div>
-    <p id="band-filter-empty" class="band-filter-empty" hidden>No bands match that genre.</p>
+    <p id="band-filter-empty" class="band-filter-empty" hidden>No acts match that genre.</p>
     <div class="row gap-3 justify-content-center" id="band-container">
         <!-- Display headliner bands first -->
-        {% for band in site.bands %}
+        {% for band in lineup_entries %}
         {% if band.headliner %}
         <div class="band-card col-md-6 mb-4" data-genres='{{ band.genres | jsonify }}' style="background-image:url('/assets/img/band_photos/{{ band.img }}.jpg');">
             <h2 class="band-name headliner">{{ band.name }}</h2>
@@ -26,7 +28,7 @@ wide: true
         {% endfor %}
 
         <!-- Then display the remaining bands -->
-        {% for band in site.bands %}
+        {% for band in lineup_entries %}
         {% unless band.headliner %}
         <div class="band-card col-md-6 mb-2 mb-md-4" data-genres='{{ band.genres | jsonify }}' style="--img:url('/assets/img/band_photos/{{ band.img }}.jpg'); --y:{{ band.y }}%;">
             <h2 class="band-name">{{ band.name }}</h2>
@@ -36,3 +38,8 @@ wide: true
         {% endfor %}
     </div>
 </div>
+{% else %}
+<div class="container">
+    <p class="band-filter-empty">The lineup will be announced soon.</p>
+</div>
+{% endif %}

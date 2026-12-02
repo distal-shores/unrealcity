@@ -35,12 +35,15 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
 collections:
-  bands:
+  lineup:
     output: true
-    permalink: /bands/:name/
-  bands-2025:
+    permalink: /lineup/:name/
+  lineup-2026:
     output: true
-    permalink: /bands-2025/:name/
+    permalink: /lineup-2026/:name/
+  lineup-2025:
+    output: true
+    permalink: /lineup-2025/:name/
 
 # Exclude from processing.
 # The following items will not be processed, by default.

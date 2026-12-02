@@ -1,0 +1,32 @@
+---
+layout: default
+title: 2026 Lineup
+permalink: /lineup-2026/
+page_id: "lineup_2026"
+wide: true
+---
+
+{% assign archive_lineup = site.collections | where: "label", "lineup-2026" | first %}
+<div class="container">
+    <div class="row gap-3 justify-content-center" id="band-container">
+        {% for band in archive_lineup.docs %}
+            {% if band.headliner %}
+                <div class="band-card col-md-6 mb-4" style="background-image:url('/assets/img/band_photos/2026/{{ band.img }}.jpg');">
+                    <img class="band-frame" src="/assets/img/band_frame.png" />
+                    <h2 class="band-name headliner">{{ band.name }}</h2>
+                    <a href="{{ band.url }}" class="band-link"></a>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        {% for band in archive_lineup.docs %}
+            {% unless band.headliner %}
+                <div class="band-card col-md-6 mb-4" style="background-image:url('/assets/img/band_photos/2026/{{ band.img }}.jpg');">
+                    <img class="band-frame" src="/assets/img/band_frame.png" />
+                    <h2 class="band-name">{{ band.name }}</h2>
+                    <a href="{{ band.url }}" class="band-link"></a>
+                </div>
+            {% endunless %}
+        {% endfor %}
+    </div>
+</div>

@@ -4,11 +4,13 @@
 //font-family: "cc-thismanthismonster-var", sans-serif;
 //font-variation-settings: "BITE" 0, "WONK" 0, "CHEW" 0;
 
-$black: #060606;
-$coral: #e57360;
-$teal: #559c99;
-$offwhite: #fcf5da;
+$black: #252828;
+$coral: #C67F6A;
+$offwhite: #f8f1d8;
 $gray: #666;
+$pine: #436D6A;
+$storm: #85BAB5;
+$teal: $storm;
 
 $secondary: $teal;
 
@@ -144,6 +146,14 @@ footer.site-footer {
   a:focus-visible {
     color: $offwhite;
   }
+}
+@media (min-width: 991px) {
+  .site-nav {
+    margin-left: 6rem;
+  }
+}
+.site-nav .nav {
+  margin-left: 0;
 }
 .site-footer a.u-email,
 .site-footer a.u-email:visited {
@@ -296,9 +306,17 @@ footer.site-footer {
   box-shadow: none;
 }
 .site-header {
-  background-color: black;
-  border-bottom: 3px solid $teal;
-  border-top: 6px solid $teal;
+  background-color: $black;
+  background-image: linear-gradient(rgba($black, 0.88), rgba($black, 0.94)), url('/assets/img/bg_stars.jpg');
+  background-size: cover, 420px auto;
+  background-position: center, top left;
+
+  .site-header-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    position: relative;
+  }
 
   // The banner supplies the teal strip; extra border shifts its visual center.
   &:has(.sitewide-banner) {
@@ -306,21 +324,76 @@ footer.site-footer {
   }
 
   .logo {
-    width: 200px;
+    width: 150px;
+  }
+
+  .site-title {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
+  .logo {
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-bang {
+    display: block;
+    position: relative;
+    z-index: 0;
+    width: 108px;
+    height: auto;
+    margin-left: -2rem;
   }
 
   .page-link {
     color: $offwhite;
-    font-family: "cc-thismanthismonster-var", sans-serif;
+    font-family: league-gothic, sans-serif;
     font-weight: 400;
     font-style: normal;
     font-size: 2rem;
     position: relative;
     margin-left: 0;
+    text-transform: uppercase;
     z-index: 0;
 
     &.active {
       color: $secondary;
+    }
+
+    &.tickets-cta {
+      display: inline-block;
+      padding: 0.08em 0.55em;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -0.08em -0.16em;
+        border: 2px solid currentColor;
+        pointer-events: none;
+      }
+
+      &::before {
+        transform: rotate(-1deg);
+      }
+
+      &::after {
+        inset: -0.12em -0.12em;
+        border-width: 1px;
+        opacity: 0.65;
+        transform: rotate(0.7deg);
+      }
+
+      &:hover {
+        color: $coral;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 0.4rem;
+      }
     }
 
     &:hover {
@@ -353,50 +426,321 @@ footer.site-footer {
     }
   }
 
-  .wrapper {
-    max-width: 1000px;
-    min-height: 140px;
+  .site-nav {
+    display: flex;
+    flex: 1 1 auto;
+    position: relative;
+    align-items: center;
+    margin-left: 6rem;
+    z-index: 2;
   }
 
-  @media screen and (max-width: 600px) {
-    .wrapper {
-      flex-wrap: wrap;
-      text-align: center;
+  .site-nav-primary {
+    position: relative;
+    width: auto;
+    align-items: baseline;
+    gap: 2.5rem;
+    margin: 0 0 0 auto;
+
+    .page-link {
+      margin-right: 0;
     }
-    .site-title {
-      flex-basis: 100%;
+  }
+
+  .tickets-nav-item {
+    flex-shrink: 0;
+  }
+
+  .info-nav-item,
+  .archive-nav-item {
+    position: static;
+  }
+
+  .nav-menu-label {
+    display: inline-block;
+    position: relative;
+    padding-right: 0.5em;
+    cursor: default;
+
+    &::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      color: $coral;
+      font-family: sans-serif;
+      font-size: 0.7em;
+      line-height: 1;
+      transform: translateY(-50%);
     }
-    .site-nav {
-      float: none;
-      position: initial;
-      top: initial;
-      right: initial;
-      background-color: transparent;
-      border: none;
-      text-align: center;
-      margin: 0 auto;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.2rem;
     }
+  }
+
+  .nav-menu-item.is-open .nav-menu-label::after {
+    content: "−";
+  }
+
+  .site-nav-secondary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    align-items: center;
+    gap: 2.5rem;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -0.5rem;
+      left: 0;
+      width: 100%;
+      height: 0.5rem;
+    }
+  }
+
+  .nav-menu-item.is-open > .site-nav-secondary {
+    display: flex;
+  }
+
+  .info-submenu-link {
+    display: block;
+    padding: 0.25rem 0;
+    color: $offwhite;
+    font-family: neue-haas-grotesk-display, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.35;
+    text-transform: uppercase;
+
+    &:hover {
+      color: $teal;
+    }
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  @media screen and (min-width: 740px) and (max-width: 1080px) {
+    .site-header-inner {
+      padding-inline: 2rem;
+    }
+
     .logo {
-      padding: 1rem 0;
+      width: 110px;
     }
-    .nav {
-      padding-bottom: 1rem;
-      justify-content: center;
-      margin: 0;
+
+    .logo-bang {
+      width: 80px;
+      margin-left: -1.5rem;
     }
-    .nav-item {
-      margin: 0;
-      a {
-        font-size: 1.5rem;
-      }
+
+    .site-nav-primary {
+      gap: 1rem;
+
       .page-link {
-        min-width: 0;
-        flex-grow: 1;
-        flex-shrink: 1;
         font-size: 1.5rem;
       }
-        .page-link.bang::before {
-        top: 1px;
+    }
+
+    .site-nav {
+      margin-left: 2rem;
+    }
+
+    .tickets-cta {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media screen and (max-width: 739px) {
+    .site-header-inner {
+      padding-block: 0.5rem;
+      padding-inline: 1rem;
+    }
+
+    .logo {
+      width: 128px;
+    }
+
+    .logo-bang {
+      width: 84px;
+      margin-left: -1.35rem;
+    }
+
+    .site-nav,
+    > .site-header-inner > .tickets-cta {
+      display: none;
+    }
+
+    .mobile-menu-toggle {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      padding: 9px 7px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: $offwhite;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+
+      span {
+        display: block;
+        width: 28px;
+        height: 2px;
+        background: $offwhite;
+        transition: transform 160ms ease, opacity 160ms ease;
+      }
+
+      &[aria-expanded="true"] {
+        span:first-child {
+          transform: translateY(8px) rotate(45deg);
+        }
+
+        span:nth-child(2) {
+          opacity: 0;
+        }
+
+        span:last-child {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+    }
+
+    .mobile-menu {
+      position: absolute;
+      z-index: 10;
+      top: 100%;
+      right: 0;
+      left: 0;
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: $black;
+      background-image: linear-gradient(rgba($black, 0.88), rgba($black, 0.94)), url('/assets/img/bg_stars.jpg');
+      background-size: cover, 420px auto;
+      background-position: center, top left;
+      border-top: 3px solid $teal;
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.55);
+
+      &[hidden] {
+        display: none !important;
+      }
+    }
+
+    .mobile-menu-kicker {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 0.5rem;
+      color: $teal;
+      font-family: league-gothic, sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mobile-menu-list {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      > li:not(:last-child) {
+        border-bottom: 1px solid rgba($offwhite, 0.28);
+      }
+
+      .mobile-menu-group-heading {
+        display: flex;
+        align-items: center;
+        color: $offwhite;
+        font-family: league-gothic, sans-serif;
+        font-size: 2.4rem;
+        line-height: 1;
+        padding: 0.45rem 0.1rem 0.35rem;
+        text-transform: uppercase;
+
+      }
+
+      .mobile-menu-submenu {
+        margin: 0;
+        padding: 0 0 0.55rem;
+        list-style: none;
+
+        .info-submenu-link {
+          display: block;
+          padding: 0.25rem 0.1rem;
+          color: $offwhite;
+          font-family: neue-haas-grotesk-display, sans-serif;
+          font-size: 1.1rem;
+          font-weight: 700;
+          font-style: normal;
+          line-height: 1.35;
+          text-transform: uppercase;
+
+          &::after {
+            content: none;
+          }
+
+          &:hover {
+            color: $teal;
+          }
+        }
+      }
+
+      .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.45rem 0.1rem 0.5rem;
+        font-size: 2.4rem;
+        line-height: 1;
+
+        &:not(.tickets-cta)::after {
+          content: "↗";
+          color: $coral;
+          font-family: sans-serif;
+          font-size: 0.6em;
+          transition: transform 160ms ease;
+        }
+
+        &:not(.tickets-cta):hover::after {
+          transform: translate(3px, -2px);
+        }
+      }
+
+      .tickets-cta {
+        margin-top: 1rem;
+        padding: 0.55rem 0.8rem;
+        color: $black;
+        background: $coral;
+        font-size: 2rem;
+
+        &.active {
+          color: $black;
+        }
+
+        &:hover {
+          color: $black;
+          background: darken($coral, 5%);
+        }
       }
     }
   }
