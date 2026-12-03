@@ -4,11 +4,22 @@ title: Lineup
 permalink: /lineup/
 page_id: "lineup"
 wide: true
+hide_title: true
 ---
 
+<section class="lineup-hero" aria-labelledby="lineup-title">
+    <div class="lineup-hero-inner">
+        <div class="lineup-hero-copy">
+            <h1 id="lineup-title">The<br>Lineup</h1>
+            <p>A diverse and electric mix of independent music<br class="lineup-hero-copy-break"> from Vancouver and beyond.</p>
+        </div>
+    </div>
+</section>
+
+<section class="lineup-page-body" aria-label="2027 festival lineup">
+<div class="container">
 {% assign lineup_entries = site.lineup %}
 {% if lineup_entries.size > 0 %}
-<div class="container">
     <div class="band-filter-bar">
         <label for="band-genre-filter" class="band-filter-label">Filter by genre</label>
         <select id="band-genre-filter" class="band-filter-select">
@@ -37,9 +48,8 @@ wide: true
         {% endunless %}
         {% endfor %}
     </div>
-</div>
 {% else %}
-<div class="container">
     <p class="band-filter-empty">The lineup will be announced soon.</p>
-</div>
 {% endif %}
+</div>
+</section>
