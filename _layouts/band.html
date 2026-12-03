@@ -10,7 +10,13 @@ layout: default
             </div>
             <!-- Right Column with Image -->
             <div class="col-12 col-md-9">
-                <img class="img-fluid" src="/assets/img/band_photos/{{ page.img }}.jpg" />
+                {% if page.img %}
+                {% if page.photo_dir %}
+                <img class="img-fluid" src="/assets/img/band_photos/{{ page.photo_dir }}/{{ page.img }}.{{ page.img_ext | default: 'jpg' }}" alt="{{ page.name | escape }}" />
+                {% else %}
+                <img class="img-fluid" src="/assets/img/band_photos/{{ page.img }}.jpg" alt="{{ page.name | escape }}" />
+                {% endif %}
+                {% endif %}
             </div>
         </div>
 

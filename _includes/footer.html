@@ -1,41 +1,19 @@
-<footer class="site-footer h-card pb-0">
-    <data class="u-url" href="{{ "/" | relative_url }}"></data>
+<footer class="site-footer h-card">
+    <data class="u-url" href="{{ '/' | relative_url }}"></data>
 
-    <div class="wrapper position-relative overflow-hidden z-0">
-        <div class="row">
-            <!-- Column 1 -->
-            <div class="col-md-8 col-sm-12">
-                <div class="content">
-                    <p>{{ site.title | escape }}</p>
-                    {%- if site.email -%}
-                        <p><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-                    {%- endif -%}
-                    <p>{{- site.description | escape -}}</p>
-                </div>
+    <div class="wrapper footer-inner">
+        <div class="footer-content">
+            <div class="footer-social-links">
+                {%- include social.html -%}
             </div>
 
-            <!-- Column 2 -->
-            <div class="col-md-4 col-sm-12">
-                <div class="content">
-                    {%- include social.html -%}
-                    <nav class="policy-nav" aria-label="Policies">
-                        <h2 class="policy-nav-title">Policies</h2>
-                        <ul class="policy-links">
-                            <li><a href="{{ '/code-of-conduct/' | relative_url }}">Code of Conduct &amp; Ethics</a></li>
-                            <li><a href="{{ '/equity-accessibility-policy/' | relative_url }}">Equity &amp; Accessibility Policy</a></li>
-                            <li><a href="{{ '/communicable-disease-accessibility-plan/' | relative_url }}">Communicable Disease &amp; Accessibility Plan</a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
+            <nav class="footer-nav" aria-label="Footer links">
+                <ul>
+                    <li><a href="{{ '/code-of-conduct/' | relative_url }}">Code of Conduct</a></li>
+                    <li><a href="{{ '/equity-accessibility-policy/' | relative_url }}">Accessibility</a></li>
+                    <li><a href="{{ '/communicable-disease-accessibility-plan/' | relative_url }}">Disease Plan</a></li>
+                </ul>
+            </nav>
         </div>
-<!--        <div class="row">-->
-<!--            <div class="col-sm-12">-->
-<!--                {%- include sponsors.html -%}-->
-<!--            </div>-->
-<!--        </div>-->
-        <img class="adornment-img z-n1" src="/assets/img/updated_monster.png" alt="Ellie the fog monster, UC's mascot" />
     </div>
-
 </footer>
-

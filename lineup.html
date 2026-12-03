@@ -20,7 +20,7 @@ wide: true
         <!-- Display headliner bands first -->
         {% for band in lineup_entries %}
         {% if band.headliner %}
-        <div class="band-card col-md-6 mb-4" data-genres='{{ band.genres | jsonify }}' style="background-image:url('/assets/img/band_photos/{{ band.img }}.jpg');">
+        <div class="band-card col-md-6 mb-4" data-genres='{{ band.genres | jsonify }}'{% if band.img %} style="background-image:url('/assets/img/band_photos/2027/{{ band.img }}.{{ band.img_ext | default: 'jpg' }}');"{% endif %}>
             <h2 class="band-name headliner">{{ band.name }}</h2>
             <a href="{{ band.url }}" class="band-card-link"></a>
         </div>
@@ -30,7 +30,7 @@ wide: true
         <!-- Then display the remaining bands -->
         {% for band in lineup_entries %}
         {% unless band.headliner %}
-        <div class="band-card col-md-6 mb-2 mb-md-4" data-genres='{{ band.genres | jsonify }}' style="--img:url('/assets/img/band_photos/{{ band.img }}.jpg'); --y:{{ band.y }}%;">
+        <div class="band-card col-md-6 mb-2 mb-md-4" data-genres='{{ band.genres | jsonify }}'{% if band.img %} style="--img:url('/assets/img/band_photos/2027/{{ band.img }}.{{ band.img_ext | default: 'jpg' }}'); --y:{{ band.y }}%;"{% endif %}>
             <h2 class="band-name">{{ band.name }}</h2>
             <a href="{{ band.url }}" class="band-card-link"></a>
         </div>
