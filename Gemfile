@@ -8,6 +8,7 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 gem "jekyll", "~> 4.2.2"
+gem "base64", "~> 0.2"
 gem "csv", "~> 3.3"
 gem "webrick"
 gem "jekyll-redirect-from"
