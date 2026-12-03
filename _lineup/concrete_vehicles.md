@@ -1,6 +1,8 @@
 ---
 name: "Concrete Vehicles"
 layout: band
+headliner: true
+headliner_order: 2
 location: "Vancouver"
 when: "friday"
 members: ["Ben (vocals, guitar)", "Kenan (synth)", "Taliesin (bass)", "Ricky (drums)", "Jackson (saxophone)"]

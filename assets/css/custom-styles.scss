@@ -72,8 +72,10 @@ a {
 }
 
 .band-filter-label {
-  font-family: "ccmeanwhile", sans-serif;
-  font-weight: 700;
+  font-family: league-gothic, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .band-ticket-link a {
@@ -293,10 +295,9 @@ main.page-content:has(.lineup-hero) {
 }
 .lineup-hero-copy {
   max-width: 720px;
-  transform: rotate(-6deg);
-  transform-origin: left center;
 
   h1 {
+    display: inline-block;
     margin: 0 0 1.4rem;
     color: $offwhite;
     font-family: league-gothic, sans-serif;
@@ -305,16 +306,23 @@ main.page-content:has(.lineup-hero) {
     letter-spacing: -0.025em;
     line-height: 0.68;
     text-transform: uppercase;
+    transform: scaleX(1.18) rotate(-6deg);
+    transform-origin: left center;
+
+    .lineup-hero-highlight {
+      color: $storm;
+      font-family: league-gothic, sans-serif;
+    }
   }
 
   p {
     max-width: 620px;
     margin: 0;
     color: $offwhite;
-    font-family: neue-haas-grotesk-display, sans-serif;
-    font-size: clamp(1rem, 1.5vw, 1.35rem);
-    font-weight: 700;
-    line-height: 1.22;
+    font-family: league-gothic, sans-serif;
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1;
     text-transform: uppercase;
   }
 }
@@ -342,8 +350,8 @@ main.page-content:has(.lineup-hero) {
       linear-gradient(rgba($offwhite, 0.35), rgba($offwhite, 0.35)),
       url("/assets/img/grunge_bg.png");
     background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 1200px auto;
     clip-path: polygon(
       0.00% 4.86vw, 2.08% 4.90vw, 4.17% 4.72vw, 6.25% 4.41vw,
       8.33% 4.24vw, 10.42% 4.24vw, 12.50% 4.24vw, 14.58% 4.24vw,
@@ -383,16 +391,16 @@ main.page-content:has(.lineup-hero) {
 
   .lineup-hero-copy {
     max-width: 100%;
-    transform: rotate(-4deg);
 
     h1 {
       margin-bottom: 1.25rem;
       font-size: clamp(6rem, 22vw, 9rem);
+      transform: scaleX(1.12) rotate(-4deg);
     }
 
     p {
       max-width: 23rem;
-      font-size: clamp(0.95rem, 4.2vw, 1.1rem);
+      font-size: clamp(1.5rem, 6vw, 1.9rem);
     }
   }
 
@@ -634,6 +642,39 @@ main.page-content:has(.lineup-hero) {
     transform: scale(1.04);
   }
 }
+.lineup-band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.lineup-band-card {
+  aspect-ratio: 1.28;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.lineup-band-card--placeholder {
+    background: $pine;
+  }
+
+  .home-band-tag {
+    bottom: 0.7rem;
+    left: 0.7rem;
+    max-width: calc(100% - 1.4rem);
+    padding: 0.7rem 1.1rem 0.75rem;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    background: $storm;
+
+    &.lineup-tag--coral {
+      background: $coral;
+    }
+
+    &.lineup-tag--cream {
+      background: $offwhite;
+    }
+  }
+}
 .home-band-tag {
   position: absolute;
   bottom: 0.55rem;
@@ -710,6 +751,10 @@ main.page-content:has(.lineup-hero) {
   object-position: right bottom;
 }
 @media (max-width: 950px) {
+  .lineup-band-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .home-lineup-section {
     grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.7fr);
   }
@@ -742,6 +787,10 @@ main.page-content:has(.lineup-hero) {
     aspect-ratio: 1.08;
   }
 
+  .lineup-band-card {
+    aspect-ratio: 1.08;
+  }
+
   .home-band-tag {
     bottom: 0.35rem;
     left: 0.35rem;
@@ -760,6 +809,11 @@ main.page-content:has(.lineup-hero) {
 
   .home-plan-image {
     width: 80%;
+  }
+}
+@media (max-width: 560px) {
+  .lineup-band-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .about-newsletter {

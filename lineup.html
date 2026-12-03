@@ -10,7 +10,7 @@ hide_title: true
 <section class="lineup-hero" aria-labelledby="lineup-title">
     <div class="lineup-hero-inner">
         <div class="lineup-hero-copy">
-            <h1 id="lineup-title">The<br>Lineup</h1>
+            <h1 id="lineup-title">The<br><span class="lineup-hero-highlight">Lineup</span></h1>
             <p>A diverse and electric mix of independent music<br class="lineup-hero-copy-break"> from Vancouver and beyond.</p>
         </div>
     </div>
@@ -27,24 +27,29 @@ hide_title: true
         </select>
     </div>
     <p id="band-filter-empty" class="band-filter-empty" hidden>No acts match that genre.</p>
-    <div class="row gap-3 justify-content-center" id="band-container">
+    <div class="lineup-band-grid" id="band-container">
         <!-- Display headliner bands first -->
-        {% for band in lineup_entries %}
-        {% if band.headliner %}
-        <div class="band-card col-md-6 mb-4" data-genres='{{ band.genres | jsonify }}'{% if band.img %} style="background-image:url('/assets/img/band_photos/2027/{{ band.img }}.{{ band.img_ext | default: 'jpg' }}');"{% endif %}>
-            <h2 class="band-name headliner">{{ band.name }}</h2>
-            <a href="{{ band.url }}" class="band-card-link"></a>
-        </div>
-        {% endif %}
+        {% assign headliner_entries = lineup_entries | where: "headliner", true | sort: "headliner_order" %}
+        {% for band in headliner_entries %}
+        {% unless band.disabled %}
+        {% assign band_image_extension = band.img_ext | default: 'jpg' %}
+        <a class="home-band-card lineup-band-card{% unless band.img %} lineup-band-card--placeholder{% endunless %}" href="{{ band.url | relative_url }}" data-headliner="true" data-genres='{{ band.genres | jsonify }}'>
+            {% if band.img %}<img src="{{ '/assets/img/band_photos/2027/' | append: band.img | append: '.' | append: band_image_extension | relative_url }}" alt="" loading="lazy">{% endif %}
+            <span class="home-band-tag">{{ band.name | escape }}</span>
+        </a>
+        {% endunless %}
         {% endfor %}
 
         <!-- Then display the remaining bands -->
         {% for band in lineup_entries %}
+        {% unless band.disabled %}
         {% unless band.headliner %}
-        <div class="band-card col-md-6 mb-2 mb-md-4" data-genres='{{ band.genres | jsonify }}'{% if band.img %} style="--img:url('/assets/img/band_photos/2027/{{ band.img }}.{{ band.img_ext | default: 'jpg' }}'); --y:{{ band.y }}%;"{% endif %}>
-            <h2 class="band-name">{{ band.name }}</h2>
-            <a href="{{ band.url }}" class="band-card-link"></a>
-        </div>
+        {% assign band_image_extension = band.img_ext | default: 'jpg' %}
+        <a class="home-band-card lineup-band-card{% unless band.img %} lineup-band-card--placeholder{% endunless %}" href="{{ band.url | relative_url }}" data-headliner="false" data-genres='{{ band.genres | jsonify }}'>
+            {% if band.img %}<img src="{{ '/assets/img/band_photos/2027/' | append: band.img | append: '.' | append: band_image_extension | relative_url }}" alt="" loading="lazy">{% endif %}
+            <span class="home-band-tag">{{ band.name | escape }}</span>
+        </a>
+        {% endunless %}
         {% endunless %}
         {% endfor %}
     </div>

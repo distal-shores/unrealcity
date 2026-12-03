@@ -1,6 +1,8 @@
 ---
 name: "Big Rig"
 layout: band
+headliner: true
+headliner_order: 3
 location: "Vancouver"
 when: "thursday"
 members: ["Jen Clement (vocals, guitar)", "Geoff Reith (banjo)", "Jay Arner (drums)", "Dan Forrest (bass)"]

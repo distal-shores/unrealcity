@@ -1,6 +1,7 @@
 ---
 name: "Slow Down Molasses"
 layout: band
+disabled: true
 location: "Saskatoon, SK"
 when: "saturday"
 members: ["Tyson McShane (guitar, vocals)", "Levi Soulodre (guitar, vocals)", "Chrix Morix (bass, vocals)", "Andrew Taylor (drums)"]

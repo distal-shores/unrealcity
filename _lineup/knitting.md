@@ -1,6 +1,8 @@
 ---
 name: "Knitting"
 layout: band
+headliner: true
+headliner_order: 1
 location: "Montreal"
 when: "saturday"
 members: ["Mischa Dempsey (vocals, guitar)", "Sarah Harris (guitar)", "Maria Peddle (bass)", "Andy Mulcair (drums)"]

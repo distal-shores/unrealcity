@@ -30,7 +30,8 @@ homepage: true
     </div>
 
     <div class="home-band-grid" id="home-band-grid" aria-label="Featured bands">
-        {% for band in site.lineup limit:4 %}
+        {% assign active_lineup = site.lineup | where_exp: "band", "band.disabled != true" %}
+        {% for band in active_lineup limit:4 %}
             {% if band.img %}
                 {% assign band_image_extension = band.img_ext | default: 'jpg' %}
                 <a class="home-band-card" href="{{ band.url | relative_url }}">
@@ -43,7 +44,7 @@ homepage: true
     </div>
 
     <template id="home-band-pool">
-        {% for band in site.lineup %}
+        {% for band in active_lineup %}
             {% if band.img %}
                 {% assign band_image_extension = band.img_ext | default: 'jpg' %}
                 <a class="home-band-card" href="{{ band.url | relative_url }}">

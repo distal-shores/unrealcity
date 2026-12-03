@@ -185,9 +185,55 @@
     }
   };
 
-  const cards = Array.from(bandContainer.querySelectorAll('.band-card'));
+  const cards = Array.from(bandContainer.querySelectorAll('.lineup-band-card'));
+  const headlinerCards = cards.filter((card) => card.dataset.headliner === 'true');
+  const nonHeadlinerCards = cards.filter((card) => card.dataset.headliner !== 'true');
   const cardGenreKeys = new WeakMap();
   const optionKeys = new Map(); // key -> label
+
+  const shuffled = (items) => {
+    const result = [...items];
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
+    }
+    return result;
+  };
+
+  const tagColorClasses = [
+    'lineup-tag--storm',
+    'lineup-tag--coral',
+    'lineup-tag--cream',
+  ];
+
+  const balancedTagColorSequence = (count) => {
+    if (!count) return [];
+
+    const colorOrder = shuffled(tagColorClasses);
+    const colorCounts = new Map(colorOrder.map((color) => [color, Math.floor(count / colorOrder.length)]));
+    for (let index = 0; index < count % colorOrder.length; index += 1) {
+      const color = colorOrder[index];
+      colorCounts.set(color, colorCounts.get(color) + 1);
+    }
+
+    const sequence = [];
+    let previousColor = null;
+    while (sequence.length < count) {
+      const available = colorOrder.filter((color) => colorCounts.get(color) > 0 && color !== previousColor);
+      const candidates = available.length
+        ? available
+        : colorOrder.filter((color) => colorCounts.get(color) > 0);
+      const maxRemaining = Math.max(...candidates.map((color) => colorCounts.get(color)));
+      const mostAvailable = candidates.filter((color) => colorCounts.get(color) === maxRemaining);
+      const color = mostAvailable[Math.floor(Math.random() * mostAvailable.length)];
+
+      sequence.push(color);
+      colorCounts.set(color, colorCounts.get(color) - 1);
+      previousColor = color;
+    }
+
+    return sequence;
+  };
 
   const knownCanonicals = new Set(CONFIG.seedCanonicals || []);
   for (const card of cards) {
@@ -215,6 +261,19 @@
 
   const applyFilter = () => {
     const selected = genreSelect.value;
+    const orderedCards = selected
+      ? cards
+      : [...headlinerCards, ...shuffled(nonHeadlinerCards)];
+
+    bandContainer.append(...orderedCards);
+    const tagColors = balancedTagColorSequence(orderedCards.length);
+    orderedCards.forEach((card, index) => {
+      const tag = card.querySelector('.home-band-tag');
+      if (!tag) return;
+      tag.classList.remove(...tagColorClasses);
+      tag.classList.add(tagColors[index]);
+    });
+
     let visibleCount = 0;
 
     for (const card of cards) {
