@@ -2,7 +2,7 @@
 name: "Cowabummer"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Kai Leung (vocals, rhythm guitar)", "Spencer Kuongo (drums)", "Faith Alandi (vocals, bass)", "Jaz Wu (lead guitar)"]
 genres: ["emo"]
 ffo: ["Modern Baseball", "Home Is Where", "The Get Up Kids"]

@@ -2,7 +2,7 @@
 name: "gnawing."
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["logan keilty (vocals, guitar, synth)", "bec ly (bass, vocals)", "ryan ng (drums)", "oscar mcnanus (lead guitar)", "dexter hodgins (violin)"]
 genres: ["emo", "post-hardcore"]
 ffo: ["slint", "bcnr", "train breaks down"]

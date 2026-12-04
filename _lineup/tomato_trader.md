@@ -2,7 +2,7 @@
 name: "tomato trader"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Jack Hanrahan (Vocals, Guitar)", "Bella Fedrigo (Double Bass, Vocals)", "Nolan Crooks  (Guitar, Vocals)", "Zane Klassen (Drums, Lapsteel, Banjo, Vocals)"]
 genres: ["Alt-folk"]
 ffo: ["Ben Howard", "Big Thief", "John Martyn"]

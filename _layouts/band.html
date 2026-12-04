@@ -105,22 +105,22 @@ layout: default
             <div class="band-info-card">
                 <div class="band-info-card-panels">
                     <div class="band-info-facts">
-                        {% if page.when %}
-                            {% assign performance_day = page.when | downcase %}
-                            {% if performance_day == 'thursday' %}
-                                {% assign performance_date = 'Thu, Feb 25, 2027' %}
-                            {% elsif performance_day == 'friday' %}
-                                {% assign performance_date = 'Fri, Feb 26, 2027' %}
-                            {% elsif performance_day == 'saturday' %}
-                                {% assign performance_date = 'Sat, Feb 27, 2027' %}
-                            {% else %}
-                                {% assign performance_date = page.when %}
-                            {% endif %}
-                            <div class="band-info-fact">
-                                <h2>Performing</h2>
-                                <p>{{ performance_date | escape }}</p>
-                            </div>
+                        {% assign performance_day = page.when | default: '' | downcase %}
+                        {% if performance_day == '' %}
+                            {% assign performance_date = 'TBA' %}
+                        {% elsif performance_day == 'thursday' %}
+                            {% assign performance_date = 'Thu, Feb 25, 2027' %}
+                        {% elsif performance_day == 'friday' %}
+                            {% assign performance_date = 'Fri, Feb 26, 2027' %}
+                        {% elsif performance_day == 'saturday' %}
+                            {% assign performance_date = 'Sat, Feb 27, 2027' %}
+                        {% else %}
+                            {% assign performance_date = page.when %}
                         {% endif %}
+                        <div class="band-info-fact">
+                            <h2>Performing</h2>
+                            <p>{{ performance_date | escape }}</p>
+                        </div>
                         {% if page.members %}
                             <div class="band-info-fact">
                                 <h2>Members</h2>

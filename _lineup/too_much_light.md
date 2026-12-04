@@ -2,7 +2,7 @@
 name: "Too Much Light"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Jenny Kirby (Singer, Songwriter, Producer)", "Sean Keane (Bass, Songwriter)"]
 genres: ["electro", "goth", "industrial"]
 ffo: ["Peaches", "NIN"]

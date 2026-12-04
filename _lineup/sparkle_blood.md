@@ -2,7 +2,7 @@
 name: "Sparkle Blood"
 layout: band
 location: "Lethbridge, AB"
-when: "saturday"
+when:
 members: ["Bre Day (Drums)", "Bailey Kate (Bass, vocals)", "Tyler Stewart (Guitar, vocals)"]
 genres: ["Garage Rock", "Power Pop"]
 ffo: ["Husker Du", "Buddy Holly", "Pixies"]

@@ -3,7 +3,7 @@ name: "Slow Down Molasses"
 layout: band
 disabled: true
 location: "Saskatoon, SK"
-when: "saturday"
+when:
 members: ["Tyson McShane (guitar, vocals)", "Levi Soulodre (guitar, vocals)", "Chrix Morix (bass, vocals)", "Andrew Taylor (drums)"]
 genres: ["Alternative Rock"]
 ffo: ["Husker Du", "Sonic Youth", "Archers of Loaf"]

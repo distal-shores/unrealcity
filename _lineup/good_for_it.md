@@ -2,7 +2,7 @@
 name: "Good For It"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Lauren Reville (guitar)", "Dan Thow (bass)", "Marv Schiller (guitar)", "Kellan McDonald (drums)"]
 genres: ["alternative rock", "grunge"]
 ffo: ["gouge away"]

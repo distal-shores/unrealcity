@@ -2,7 +2,7 @@
 name: "Goodwife"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Alana (lead vocals, guitar)", "Ola (bass, backup vocals)", "Julian (backup vocals, guitar)", "Tory (drums, backing tracks"]
 genres: ["alternative rock", "indie rock", "shoegaze"]
 ffo: ["Horse Jumper", "They are gutting a body of water", "AutoLux"]

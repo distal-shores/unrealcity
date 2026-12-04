@@ -2,7 +2,7 @@
 name: "CALICO"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Tony Cecchetti (lead vocals, guitar)", "Will Lloyd (lead guitar)", "JeanSe Le Doujet (bass)", "Chris Couto (drums, backing vocals)"]
 genres: ["indie-rock"]
 ffo: ["The War on Drugs", "Nathaniel Rateliff", "The Black Crowes"]

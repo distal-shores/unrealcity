@@ -2,7 +2,7 @@
 name: "darkgable"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Ashes (rapper)", "Rikki (Guitar)", "Scott (Bass)", "Will (drums)", "Gordon (samples)"]
 genres: ["rap-rock", "noise rock", "rap"]
 ffo: ["death grips"]

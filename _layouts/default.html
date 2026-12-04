@@ -19,7 +19,7 @@
 
 <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/announcements.js' | relative_url }}"></script>
-{%- if page.page_id == "lineup" -%}
+{%- if page.page_id == "lineup" or page.page_id == "lineup_2025" or page.page_id == "lineup_2026" -%}
 <script src="{{ '/assets/js/lineup-filter.config.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/lineup-filter.js' | relative_url }}" defer></script>
 {%- endif -%}

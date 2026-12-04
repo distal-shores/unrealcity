@@ -2,7 +2,7 @@
 name: "Softhead"
 layout: band
 location: "vancouver"
-when: "saturday"
+when:
 members: ["Ian Fildes (guitar)", "Sophia Castellarin (bass)", "Hugo Rigby (guitar", "vocals)\"", "Vallen Koscheev (drums)"]
 genres: ["Alternative Rock", "folk"]
 ffo: ["Big Thief", "Grizzly Bear", "The Walkman"]

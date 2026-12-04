@@ -2,7 +2,7 @@
 name: "Doom Loops"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Natalia Beltran (vocals, guitar)", "Ivan Jankovic (keys, synth, vocals)", "Rachael Waldock (bass, vocals)", "Logan Dressel (drums)"]
 genres: ["indie-rock"]
 ffo: ["The Strokes", "Metric", "The Cure"]

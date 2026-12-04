@@ -2,7 +2,7 @@
 name: "Rainbows End"
 layout: band
 location: "vancouver"
-when: "saturday"
+when:
 members: ["Raasika (Guitar, Vocals)", "Nick (Guitar, Vocals)", "Banafshe (synth, tambo)", "Nicole (bass)", "Jonelle (Drums)"]
 genres: ["Indie", "Alternative Rock"]
 ffo: ["Liz Phair", "Dinosaur Jr", "Teenage Fanclub"]

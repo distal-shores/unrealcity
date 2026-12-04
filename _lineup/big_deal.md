@@ -2,7 +2,7 @@
 name: "Big Deal"
 layout: band
 location: "Victoria & Vancouver"
-when: "thursday"
+when:
 members: ["Alex Smith (guitar, vocals)", "Kyle Schick (bass, backing vocals)", "Jaydee Bateman (drums)"]
 genres: ["alternative", "garage rock", "pop"]
 ffo: ["Pixies", "The Exploding Hearts"]

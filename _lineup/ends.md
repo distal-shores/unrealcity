@@ -2,7 +2,7 @@
 name: "ENDS"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Sophie McClelland (vocals)", "Jake Schaddelee (guitar)", "Michael Henderson (drums)", "Alan Hennessy (bass)"]
 genres: ["post-punk", "indie sleaze"]
 ffo: ["Dry Cleaning", "Block Party", "Sonic Youth"]

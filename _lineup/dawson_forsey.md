@@ -2,7 +2,7 @@
 name: "Dawson Forsey"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Dawson Forsey (vocals, guitar)", "Jesus Arbaca (drums)", "Lucas Thompson (guitar, backup vocals)", "Sebastian Echegorri (bass, backup vocals)"]
 genres: ["alt-country", "surf-rock"]
 ffo: ["Big Rig", "Runner", "Plow"]

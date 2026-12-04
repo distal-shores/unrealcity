@@ -2,7 +2,7 @@
 name: "Matías Roden"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Matías Roden (Songwriter, Co-Producer, Vocals, Keyboards, Sampler)"]
 genres: ["electronic", "New Wave"]
 ffo: ["Depeche Mode", "Years & Years", "The Knife"]

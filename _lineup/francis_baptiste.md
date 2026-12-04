@@ -2,7 +2,7 @@
 name: "Francis Baptiste"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Francis Baptiste (vocals, guitar)", "Rob Thomson (bass)", "Max Ley (drums)", "Gavin Harper (Pedal Steel)"]
 genres: ["post-punk", "post-hardcore"]
 ffo: ["folk rock"]

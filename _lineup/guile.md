@@ -2,7 +2,7 @@
 name: "Guile"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Arlin ffrench (vocals)", "Jordan Pond (guitar)", "Yu-Wei Wang (bass)", "Mitch Kirilo (drums)"]
 genres: ["punk", "hardcore"]
 ffo: ["Warthog", "Gultch", "Trap Them"]

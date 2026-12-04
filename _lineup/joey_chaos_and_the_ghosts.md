@@ -2,7 +2,7 @@
 name: "Joey Chaos & the Ghosts"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Joey Malbon (vocals, synth)", "Andrew Walker (guitar)", "Megan Krenbrink (drums)"]
 genres: ["post-grunge", "industrial-sludge", "darkwave"]
 ffo: ["Nin", "depeche mode", "Yanni\""]

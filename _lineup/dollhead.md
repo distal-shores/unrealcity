@@ -2,7 +2,7 @@
 name: "Dollhead"
 layout: band
 location: "Courtenay"
-when: "saturday"
+when:
 members: ["Bridget(vocals, guitar, synth)", "Bina (vocals, drums)"]
 genres: ["electronic, pop"]
 ffo: ["Kim Gordon", "Fever Ray", "Deep Vallyl"]

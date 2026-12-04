@@ -2,7 +2,7 @@
 name: "Aversions"
 layout: band
 location: "Vancouver & Nanaimo"
-when: "friday"
+when:
 members: ["Sam Coll (vocals, guitar)", "Chad Devlin (bass, vocals)", "Joe Ross (drums)"]
 genres: ["post-punk", "post-hardcore"]
 ffo: ["Killing Joke", "The Birthday Party", "Protomartyr"]

@@ -2,7 +2,7 @@
 name: "Bleached Heat"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Stevie (Guitar, Vocals, Synths, Sampler, Sequencing)"]
 genres: ["darkwave, goth"]
 ffo: ["New Order", "Lowlife", "Boy Harsherl"]

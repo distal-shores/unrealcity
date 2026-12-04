@@ -2,7 +2,7 @@
 name: "evie from earth"
 layout: band
 location: "North Vancouver"
-when: "friday"
+when:
 members: ["Evie (vocals, rhythm guitar)", "Nate Fromson (bass)", "Elias Knight (drums)", "Taylor Harrison (electric lead guitar)"]
 genres: ["indie-rock", "alternative rock", "folk"]
 ffo: ["The Cranberries", "Phoebe Bridgers", "Big Thief"]

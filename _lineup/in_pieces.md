@@ -2,7 +2,7 @@
 name: "In Pieces"
 layout: band
 location: "New Westminster"
-when: "friday"
+when:
 members: ["Chris Maller (vocals)", "Caleb Liu (rhythm guitar)", "Paco Estrada (lead guitar)", "Lauren Stangier (bass)", "Clement Hii (drums)"]
 genres: ["rock"]
 ffo: ["Alter Bridge", "Pearl Jam", "Tremonti"]

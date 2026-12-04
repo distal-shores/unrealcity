@@ -2,7 +2,7 @@
 name: "teltales"
 layout: band
 location: "vancouver"
-when: "saturday"
+when:
 members: ["Sash Stangern (Guitar, Vocals)", "Ben Nelson (Guitar, Vocals)"]
 genres: ["indie", "folk"]
 ffo: ["Big Thief", "Grizzly Bear", "The Walkman"]

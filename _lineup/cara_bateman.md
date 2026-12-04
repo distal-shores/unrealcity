@@ -2,7 +2,7 @@
 name: "Cara Bateman"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Cara Bateman (vocals, guitar)", "Trent Otter (drums)", "Elias Cerpa (keys)", "Keith Sinclair (guitar, vocals)", "Ginger Pimentel (bass)"]
 genres: ["rock and roll", "alternative", "indie sleaze"]
 ffo: ["Rage Against the Machine", "Hole", "Alanis Morissette"]

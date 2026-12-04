@@ -2,7 +2,7 @@
 name: "Phuture Memoriez"
 layout: band
 location: "vancouver"
-when: "saturday"
+when:
 members: ["Marc (Vocals, Drum Sampler, Synth)", "Tylor (Guitar)", "Jessica (Synth)"]
 genres: ["Industrial", "Dance", "Experimental"]
 ffo: ["Planet B", "Odonis Odonis", "Britney Spears"]

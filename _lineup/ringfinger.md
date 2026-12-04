@@ -2,7 +2,7 @@
 name: "Ringfinger"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Hannah Dow-Kenny (Bass, synthesizer, backing vocals)", "Mason McMorris (Guitar, synthesizer, vocals)"]
 genres: ["coldwave", "goth"]
 ffo: ["Depeche Mode", "The Cure", "Sisters of Mercy"]

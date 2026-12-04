@@ -2,7 +2,7 @@
 name: "Bathroom"
 layout: band
 location: "Vancouver"
-when: "saturday"
+when:
 members: ["Johnathan Bathroom (synthesizer)", "Dougie Bathroom (synthesizer)"]
 genres: ["electronic", "bathroom", "experimental"]
 ffo: ["Kraftwerk", "Suicide", "Longmont Potion Castle"]

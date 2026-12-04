@@ -2,7 +2,7 @@
 name: "Beuatiufl"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Celina (singer)", "Celina’s Computer (backing tracks)"]
 genres: ["electronic", "angel music", "bleep bloop"]
 ffo: ["Will Powers of Dancing for mental health", "Laurie Anderson", "The Golden Age of Wrestling"]

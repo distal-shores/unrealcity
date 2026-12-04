@@ -2,7 +2,7 @@
 name: "Thespian"
 layout: band
 location: "Vancouver"
-when: "friday"
+when:
 members: ["Curtis Windover ( Vocal, Guitar, Keys)", "Kennedy Pawluk (Bass, vocal)", "Evan Delainey (Drums)", "Ethan Reid (Guitar)"]
 genres: ["Alt-rock", "post-punk"]
 ffo: ["Devo", "Parquet courts", "Each Other"]

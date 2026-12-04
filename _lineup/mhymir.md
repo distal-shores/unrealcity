@@ -2,7 +2,7 @@
 name: "MHYMiR"
 layout: band
 location: "Langley"
-when: "saturday"
+when:
 members: ["Mark Heimer (Synths, vox, beats, production)"]
 genres: ["Electronic"]
 ffo: ["Kontravoid", "Boards of Canada"]

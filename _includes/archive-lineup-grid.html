@@ -1,0 +1,36 @@
+{% assign archive_lineup = site.collections | where: "label", include.collection | first %}
+<section class="lineup-page-body" aria-label="{{ include.year }} festival lineup">
+    <div class="container">
+        {% if archive_lineup.docs.size > 0 %}
+            <div class="band-filter-bar">
+                <label for="band-genre-filter" class="band-filter-label">Filter by genre</label>
+                <select id="band-genre-filter" class="band-filter-select">
+                    <option value="">All genres</option>
+                </select>
+            </div>
+            <p id="band-filter-empty" class="band-filter-empty" hidden>No acts match that genre.</p>
+            <div class="lineup-band-grid" id="band-container">
+                {% assign headliner_entries = archive_lineup.docs | where: "headliner", true | sort: "headliner_order" %}
+                {% for band in headliner_entries %}
+                    {% assign band_image_extension = band.img_ext | default: 'jpg' %}
+                    <div class="home-band-card lineup-band-card{% unless band.img %} lineup-band-card--placeholder{% endunless %}" data-headliner="true" data-genres='{{ band.genres | jsonify }}'>
+                        {% if band.img %}<img src="{{ '/assets/img/band_photos/' | append: include.year | append: '/' | append: band.img | append: '.' | append: band_image_extension | relative_url }}" alt="" loading="lazy">{% endif %}
+                        <span class="home-band-tag">{{ band.name | escape }}</span>
+                    </div>
+                {% endfor %}
+
+                {% for band in archive_lineup.docs %}
+                    {% unless band.headliner %}
+                        {% assign band_image_extension = band.img_ext | default: 'jpg' %}
+                        <div class="home-band-card lineup-band-card{% unless band.img %} lineup-band-card--placeholder{% endunless %}" data-headliner="false" data-genres='{{ band.genres | jsonify }}'>
+                            {% if band.img %}<img src="{{ '/assets/img/band_photos/' | append: include.year | append: '/' | append: band.img | append: '.' | append: band_image_extension | relative_url }}" alt="" loading="lazy">{% endif %}
+                            <span class="home-band-tag">{{ band.name | escape }}</span>
+                        </div>
+                    {% endunless %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="band-filter-empty">No archived lineup is available.</p>
+        {% endif %}
+    </div>
+</section>

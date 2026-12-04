@@ -2,7 +2,7 @@
 name: "Checkedout"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Adam Bruce (Bass)", "Clayton Ikuta (Guitar, vocals)", "Emma Wetherill (Guitar, vocals)", "Jacob Lamour (Drums)"]
 genres: ["Alternative", "shoegaze"]
 ffo: ["Weed", "Hum", "Roman Candler"]

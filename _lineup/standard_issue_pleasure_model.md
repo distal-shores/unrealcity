@@ -2,7 +2,7 @@
 name: "Standard Issue Pleasure Model"
 layout: band
 location: "Victoria, BC"
-when: "friday"
+when:
 members: ["Raine Balson (Guitar, Lead Vocals)", "Shea Morgan (Lead guitar, Lead Vocals)", "Riley Stewart (Bass, vocals)", "Ben DeCicco (Drums, vocals)"]
 genres: ["psychedelic", "rock"]
 ffo: ["Pink Floyd", "Black Sabbath", "King Gizzard & the Lizard Wizard"]

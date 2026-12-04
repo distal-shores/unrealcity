@@ -2,7 +2,7 @@
 name: "Bit Lip"
 layout: band
 location: "Vancouver"
-when: "thursday"
+when:
 members: ["Megan Emanuel (vocals)", "Dan Ponich (bass)", "Adam Parent (drums)", "Sam Coll (guitar)"]
 genres: ["pop-punk"]
 ffo: ["Haley Williams", "Gorillaz", "QOTSA"]
