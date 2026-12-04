@@ -1,69 +1,173 @@
 ---
 layout: default
 ---
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <h1 class="post-title band-title" itemprop="name headline">{{ page.name | escape }}</h1>
-            </div>
-            <!-- Right Column with Image -->
-            <div class="col-12 col-md-9">
-                {% if page.img %}
-                {% if page.photo_dir %}
-                <img class="img-fluid" src="/assets/img/band_photos/{{ page.photo_dir }}/{{ page.img }}.{{ page.img_ext | default: 'jpg' }}" alt="{{ page.name | escape }}" />
-                {% else %}
-                <img class="img-fluid" src="/assets/img/band_photos/{{ page.img }}.jpg" alt="{{ page.name | escape }}" />
-                {% endif %}
-                {% endif %}
-            </div>
-        </div>
-
-        <div class="band-socials">
-            <ul>
-                {% if page.instagram %}
-                    <li>
-                        <a href="https://instagram.com/{{ page.instagram }}">Instagram</a>
-                    </li>
-                {% endif %}
-                {% if page.bandcamp %}
-                    <li>
-                        <a href="https://{{ page.bandcamp }}.bandcamp.com">Bandcamp</a>
-                    </li>
-                {% endif %}
-                {% if page.spotify %}
-                    <li>
-                        <a href="https://open.spotify.com/artist/{{ page.spotify }}">Spotify</a>
-                    </li>
-                {% endif %}
-            </ul>
-        </div>
-
-        <div class="post-content e-content" itemprop="articleBody">
-            <p class="pt-1">
-                {% if page.when %}
-                {% assign show_day = page.when | downcase %}
-                {% if show_day == "thursday" %}
-                {% assign ticket_url = "https://www.eventbrite.ca/e/unreal-city-festival-night-one-tickets-1974943770983" %}
-                {% assign venue = "Rickshaw Theatre" %}
-                {% elsif show_day == "friday" or show_day == "saturday" %}
-                {% assign ticket_url = "https://tickets.unrealcity.rocks" %}
-                {% assign venue = "Russian Hall" %}
-                {% endif %}
-                {% if ticket_url and venue %}
-                <p class="band-ticket-link">
-                    <span class="line-heading">See Them:</span> <a href="{{ ticket_url }}">{{ page.when | capitalize }} at {{ venue }}</a>
+{% assign band_image_extension = page.img_ext | default: 'jpg' %}
+{% if page.img %}
+    {% if page.photo_dir %}
+        {% capture band_image_path %}/assets/img/band_photos/{{ page.photo_dir }}/{{ page.img }}.{{ band_image_extension }}{% endcapture %}
+    {% else %}
+        {% capture band_image_path %}/assets/img/band_photos/{{ page.img }}.{{ band_image_extension }}{% endcapture %}
+    {% endif %}
+{% endif %}
+{% assign band_feature_image = nil %}
+{% assign band_first_image = nil %}
+{% assign band_second_image = nil %}
+{% assign band_third_image = nil %}
+{% assign band_has_three_images = false %}
+{% capture band_photo_suffix_3 %}/{{ page.slug }}_3.jpg{% endcapture %}
+{% capture band_photo_suffix_2 %}/{{ page.slug }}_2.jpg{% endcapture %}
+{% capture band_photo_suffix_1 %}/{{ page.slug }}_1.jpg{% endcapture %}
+{% for static_file in site.static_files %}
+    {% if static_file.path contains '/band_photos/2027_aux/' %}
+        {% if static_file.path contains band_photo_suffix_2 %}
+            {% assign band_second_image = static_file.path %}
+        {% elsif static_file.path contains band_photo_suffix_1 %}
+            {% assign band_first_image = static_file.path %}
+        {% endif %}
+        {% if static_file.path contains band_photo_suffix_3 %}
+            {% assign band_has_three_images = true %}
+            {% assign band_third_image = static_file.path %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+{% if band_has_three_images %}
+    {% assign band_feature_image = band_second_image %}
+{% endif %}
+{% unless band_feature_image %}
+    {% assign band_feature_image = band_first_image | default: '/assets/img/artist_placeholder.jpg' %}
+{% endunless %}
+{% assign band_info_image = band_third_image | default: band_second_image | default: band_first_image | default: '/assets/img/artist_placeholder.jpg' %}
+{% assign streaming_url = nil %}
+{% assign streaming_service = nil %}
+{% if page.spotify %}
+    {% capture streaming_url %}https://open.spotify.com/artist/{{ page.spotify }}{% endcapture %}
+    {% assign streaming_service = 'Spotify' %}
+{% elsif page.apple %}
+    {% assign streaming_url = page.apple %}
+    {% unless streaming_url contains '://' %}
+        {% capture streaming_url %}https://music.apple.com/artist/{{ page.apple }}{% endcapture %}
+    {% endunless %}
+    {% assign streaming_service = 'Apple Music' %}
+{% elsif page.amazon_music or page.amazon %}
+    {% assign amazon_link = page.amazon_music | default: page.amazon %}
+    {% assign streaming_url = amazon_link %}
+    {% unless streaming_url contains '://' %}
+        {% capture streaming_url %}https://music.amazon.com/artists/{{ amazon_link }}{% endcapture %}
+    {% endunless %}
+    {% assign streaming_service = 'Amazon Music' %}
+{% elsif page.tidal %}
+    {% assign streaming_url = page.tidal %}
+    {% unless streaming_url contains '://' %}
+        {% capture streaming_url %}https://tidal.com/browse/artist/{{ page.tidal }}{% endcapture %}
+    {% endunless %}
+    {% assign streaming_service = 'Tidal' %}
+{% elsif page.deezer %}
+    {% assign streaming_url = page.deezer %}
+    {% unless streaming_url contains '://' %}
+        {% capture streaming_url %}https://www.deezer.com/artist/{{ page.deezer }}{% endcapture %}
+    {% endunless %}
+    {% assign streaming_service = 'Deezer' %}
+{% elsif page.bandcamp %}
+    {% assign streaming_url = page.bandcamp %}
+    {% unless streaming_url contains '://' %}
+        {% capture streaming_url %}https://{{ page.bandcamp }}.bandcamp.com{% endcapture %}
+    {% endunless %}
+    {% assign streaming_service = 'Bandcamp' %}
+{% endif %}
+<article class="post h-entry band-profile" itemscope itemtype="http://schema.org/BlogPosting">
+    <section class="band-hero" aria-labelledby="band-hero-title" style="--band-hero-x: {{ page.hero_image_x | default: 50 }}%; --band-hero-y: {{ page.hero_image_y | default: 50 }}%;">
+        {% if band_image_path %}<img class="band-hero-image" src="{{ band_image_path | strip | relative_url }}" alt="{{ page.name | escape }}">{% endif %}
+        <div class="band-hero-inner">
+            <div class="band-hero-copy">
+                <h1 class="band-hero-title" id="band-hero-title" itemprop="name headline"><span>{{ page.name | escape }}</span></h1>
+                <p class="band-hero-meta">
+                    {% if page.location %}<span>{{ page.location | escape }}</span>{% endif %}
+                    {% if page.location and page.genres %}<span class="band-hero-meta-separator" aria-hidden="true">/</span>{% endif %}
+                    {% if page.genres %}<span>{{ page.genres | first | upcase | escape }}</span>{% endif %}
                 </p>
-                {% endif %}
-                {% endif %}
-                <p><span class="line-heading">Location:</span> {{ page.location }}</p>
-                <p><span class="line-heading">Members:</span> {% for member in page.members %} {{ member }}{% if forloop.last == false %}, {% endif %} {% endfor %}</p>
-                <p><span class="line-heading">Genres:</span> {% for genre in page.genres %} {{ genre | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-                <p><span class="line-heading">For Fans Of:</span> {% for fo in page.ffo %} {{ fo }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-                {{ content }}
             </div>
         </div>
+    </section>
+
+    <div class="band-profile-inner">
+        <div class="band-feature-grid">
+            <div class="band-writeup">
+                <div class="band-writeup-copy e-content" itemprop="articleBody">{{ content }}</div>
+                {% if streaming_url %}
+                    <a class="band-listen-cta" href="{{ streaming_url | escape }}" target="_blank" rel="noopener noreferrer">Listen on {{ streaming_service }} <span aria-hidden="true">→</span></a>
+                {% endif %}
+            </div>
+            <img class="band-feature-image" src="{{ band_feature_image | relative_url }}" alt="{{ page.name | escape }}">
+        </div>
+
+        <section class="band-profile-info" aria-label="Artist performance and social links">
+            <img class="band-info-image" src="{{ band_info_image | relative_url }}" alt="{{ page.name | escape }}">
+            <div class="band-info-card">
+                <div class="band-info-card-panels">
+                    <div class="band-info-facts">
+                        {% if page.when %}
+                            {% assign performance_day = page.when | downcase %}
+                            {% if performance_day == 'thursday' %}
+                                {% assign performance_date = 'Thu, Feb 25, 2027' %}
+                            {% elsif performance_day == 'friday' %}
+                                {% assign performance_date = 'Fri, Feb 26, 2027' %}
+                            {% elsif performance_day == 'saturday' %}
+                                {% assign performance_date = 'Sat, Feb 27, 2027' %}
+                            {% else %}
+                                {% assign performance_date = page.when %}
+                            {% endif %}
+                            <div class="band-info-fact">
+                                <h2>Performing</h2>
+                                <p>{{ performance_date | escape }}</p>
+                            </div>
+                        {% endif %}
+                        {% if page.members %}
+                            <div class="band-info-fact">
+                                <h2>Members</h2>
+                                <div class="band-info-member-list">
+                                    {% for member in page.members %}
+                                        <p>{{ member | escape }}</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if page.genres %}
+                            <div class="band-info-fact">
+                                <h2>Genres</h2>
+                                <p>{% for genre in page.genres %}{{ genre | capitalize | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="band-info-socials">
+                        {% if page.ffo %}
+                            <div class="band-info-fans">
+                                <h2>For Fans Of</h2>
+                                <p>{% for artist in page.ffo %}{{ artist | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+                            </div>
+                        {% endif %}
+                        <h2>Follow</h2>
+                        <div class="band-social-icons">
+                            {% if page.instagram %}
+                                <a href="https://instagram.com/{{ page.instagram | escape }}" aria-label="{{ page.name | escape }} on Instagram" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/img/social_icons/instagram_white.png' | relative_url }}" alt=""></a>
+                            {% endif %}
+                            {% if page.tiktok %}
+                                <a href="{% if page.tiktok contains '://' %}{{ page.tiktok | escape }}{% else %}https://www.tiktok.com/@{{ page.tiktok | escape }}{% endif %}" aria-label="{{ page.name | escape }} on TikTok" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/img/social_icons/tiktok_white.png' | relative_url }}" alt=""></a>
+                            {% endif %}
+                            {% if page.youtube %}
+                                <a href="{% if page.youtube contains '://' %}{{ page.youtube | escape }}{% else %}https://www.youtube.com/@{{ page.youtube | escape }}{% endif %}" aria-label="{{ page.name | escape }} on YouTube" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/img/social_icons/youtube_white.png' | relative_url }}" alt=""></a>
+                            {% endif %}
+                            {% if page.spotify %}
+                                <a href="https://open.spotify.com/artist/{{ page.spotify | escape }}" aria-label="{{ page.name | escape }} on Spotify" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/img/social_icons/spotify_white.png' | relative_url }}" alt=""></a>
+                            {% endif %}
+                            {% if page.bandcamp %}
+                                <a href="{% if page.bandcamp contains '://' %}{{ page.bandcamp | escape }}{% else %}https://{{ page.bandcamp | escape }}.bandcamp.com{% endif %}" aria-label="{{ page.name | escape }} on Bandcamp" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/img/social_icons/bandcamp.png' | relative_url }}" alt=""></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>

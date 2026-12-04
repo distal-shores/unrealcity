@@ -9,6 +9,8 @@ members: ["Mischa Dempsey (vocals, guitar)", "Sarah Harris (guitar)", "Maria Ped
 genres: ["college rock", "indie-rock", "alternative"]
 ffo: ["Pavement", "Pixies", "Sonic Youth"]
 img: "knitting"
+hero_image_x: 30
+hero_image_y: 0
 photo_dir: "2027"
 instagram: "knitting_band"
 spotify: "2eRDm8pl8MFrZv1gsfqUtj"
