@@ -11,7 +11,7 @@ homepage: true
             <h1 id="home-title">THREE <span class="home-hero-highlight">UNREAL</span> DAYS.<br>ONE <span class="home-hero-highlight">UNREAL</span> CITY.</h1>
             <p>Independent music, art, tattoos and community
             <br>Feb 25-27, 2027 in the heart of YVR.</p>
-            <a class="home-hero-cta" href="{{ '/tickets/' | relative_url }}">Get Your Wristband <span aria-hidden="true">→</span></a>
+            <a class="home-hero-cta" href="https://tickets.unrealcity.rocks/events/unrealcitymusicfestival1/2550354">Get Your Wristband <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="home-poster-wrap">
@@ -60,12 +60,10 @@ homepage: true
         <div class="home-plan-copy">
             <h2 id="home-plan-title">Plan Your Festival</h2>
             <nav aria-label="Festival planning links">
-                <a href="{{ '/schedule/' | relative_url }}">Schedule</a>
                 <a href="{{ '/faq/' | relative_url }}">Venues</a>
                 <a href="{{ '/equity-accessibility-policy/' | relative_url }}">Accessibility</a>
                 <a href="{{ '/faq/' | relative_url }}">FAQ</a>
             </nav>
-            <a class="home-plan-link" href="{{ '/about/' | relative_url }}">Get the info <span aria-hidden="true">→</span></a>
         </div>
         <img class="home-plan-image" src="{{ '/assets/img/science_world.png' | relative_url }}" alt="Science World in Vancouver">
     </aside>
