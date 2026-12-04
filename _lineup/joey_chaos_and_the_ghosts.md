@@ -3,15 +3,15 @@ name: "Joey Chaos & the Ghosts"
 layout: band
 location: "Vancouver"
 when:
-members: ["Joey Malbon (vocals, synth)", "Andrew Walker (guitar)", "Megan Krenbrink (drums)"]
+members: ["Joey Chaos (vocals, synth)", "Andrew Walker (guitar)", "Megan Krenbrink (drums)"]
 genres: ["post-grunge", "industrial-sludge", "darkwave"]
 ffo: ["Nin", "Depeche Mode", "Yanni"]
 img: "joey_chaos_and_the_ghosts"
 photo_dir: "2027"
 instagram: "joeychaos.theghosts"
-spotify: "2xl9MJHo6mhjVGLebAE6en"
+spotify: null
 bandcamp: "joeychaos"
-apple: null
+apple: "1451662759"
 y: 0
 ---
 
