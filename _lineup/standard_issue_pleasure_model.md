@@ -10,7 +10,7 @@ img: "standard_issue_pleasure_model"
 photo_dir: "2027"
 img_ext: "jpeg"
 instagram: "standard_issue_pleasure_model"
-spotify: "2ZJoTS4vS3GJvFNpOkzLUQ"
+spotify: "0wkpPpR57SMT4YymFak7qJ"
 bandcamp: "standardissuepleasuremodel"
 apple: null
 y: 0

@@ -3,13 +3,13 @@ name: "Dollhead"
 layout: band
 location: "Courtenay"
 when:
-members: ["Bridget(vocals, guitar, synth)", "Bina (vocals, drums)"]
+members: ["Bridget (vocals, guitar, synth)", "Bina (vocals, drums)"]
 genres: ["electronic, pop"]
-ffo: ["Kim Gordon", "Fever Ray", "Deep Vallyl"]
+ffo: ["Kim Gordon", "Fever Ray", "Deap Vally"]
 img: "dollhead"
 photo_dir: "2027"
 instagram: "dollhead_band"
-spotify: "A2aWu3FWRKSg5ObKVH1TNQ"
+spotify: "3a1XefpS1lhDsqtQmrdS0q"
 bandcamp: "dollhead1"
 apple: null
 y: 0

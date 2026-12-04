@@ -5,7 +5,7 @@ location: "Vancouver"
 when:
 members: ["Joey Malbon (vocals, synth)", "Andrew Walker (guitar)", "Megan Krenbrink (drums)"]
 genres: ["post-grunge", "industrial-sludge", "darkwave"]
-ffo: ["Nin", "depeche mode", "Yanni\""]
+ffo: ["Nin", "Depeche Mode", "Yanni"]
 img: "joey_chaos_and_the_ghosts"
 photo_dir: "2027"
 instagram: "joeychaos.theghosts"

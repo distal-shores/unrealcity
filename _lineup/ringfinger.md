@@ -4,13 +4,13 @@ layout: band
 location: "Vancouver"
 when:
 members: ["Hannah Dow-Kenny (Bass, synthesizer, backing vocals)", "Mason McMorris (Guitar, synthesizer, vocals)"]
-genres: ["coldwave", "goth"]
+genres: ["coldwave", "goth","darkwave"]
 ffo: ["Depeche Mode", "The Cure", "Sisters of Mercy"]
 img: "ringfinger"
 photo_dir: "2027"
 img_ext: "jpeg"
 instagram: "ringfingercult"
-spotify: "9xIYNPbVQbeYYHPMWKT65A"
+spotify: "2QhDTuCHMlTTezJBZXMGzQ"
 bandcamp: "rngfngr"
 apple: null
 y: 0

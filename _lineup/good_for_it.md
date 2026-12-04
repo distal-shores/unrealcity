@@ -5,7 +5,7 @@ location: "Vancouver"
 when:
 members: ["Lauren Reville (guitar)", "Dan Thow (bass)", "Marv Schiller (guitar)", "Kellan McDonald (drums)"]
 genres: ["alternative rock", "grunge"]
-ffo: ["gouge away"]
+ffo: ["Gouge Away","Fiddlehead","Palehound"]
 img: "good_for_it"
 photo_dir: "2027"
 instagram: "goodforitband"
@@ -14,3 +14,5 @@ bandcamp: "goodforitband"
 apple: null
 y: 0
 ---
+
+Loud and heartfelt.

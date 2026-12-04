@@ -133,8 +133,19 @@ footer.site-footer {
   height: auto;
   min-height: 0;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3rem);
   padding-block: 0;
+}
+.footer-logo-link {
+  display: block;
+  flex: 0 1 auto;
+  width: clamp(140px, 18vw, 220px);
+}
+.footer-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .footer-content {
   width: 100%;
@@ -227,7 +238,13 @@ footer.site-footer {
   .footer-inner {
     height: 100%;
     align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0;
     padding-block: 0 4vw;
+  }
+
+  .footer-logo-link {
+    display: none;
   }
 
   .footer-content {
@@ -333,6 +350,25 @@ main.page-content:has(.band-profile) > .wrapper {
   width: clamp(220px, 24vw, 300px);
   aspect-ratio: 1;
   transform: translateY(-50%);
+  pointer-events: none;
+}
+@media screen and (min-width: 1081px) {
+  body:has(.faq-hero) .site-header {
+    z-index: auto;
+    isolation: auto;
+  }
+
+  body:has(.faq-hero) .site-header::before {
+    z-index: 0;
+  }
+
+  body:has(.faq-hero) .site-header .site-nav {
+    z-index: 9999;
+  }
+
+  body:has(.faq-hero) .site-header .site-nav-secondary {
+    z-index: 10000;
+  }
 }
 .faq-hero-title {
   position: absolute;
@@ -1352,6 +1388,14 @@ main.page-content:has(.band-profile) > .wrapper {
   text-transform: uppercase;
   white-space: nowrap;
   clip-path: polygon(1% 8%, 16% 2%, 33% 5%, 48% 0%, 68% 4%, 99% 1%, 98% 91%, 79% 96%, 58% 92%, 39% 100%, 20% 94%, 0 98%);
+
+  &.lineup-tag--coral {
+    background: $coral;
+  }
+
+  &.lineup-tag--cream {
+    background: $offwhite;
+  }
 }
 .home-plan-card {
   position: relative;
@@ -1535,7 +1579,7 @@ main.page-content:has(.band-profile) > .wrapper {
 }
 .site-header {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   isolation: isolate;
   background-color: transparent;
   background-image: none;
@@ -1749,6 +1793,7 @@ main.page-content:has(.band-profile) > .wrapper {
   .site-nav-secondary {
     display: none;
     position: absolute;
+    z-index: 9999;
     top: 100%;
     left: 0;
     align-items: center;
@@ -1758,6 +1803,7 @@ main.page-content:has(.band-profile) > .wrapper {
     padding: 0;
     list-style: none;
     width: 100%;
+    background: transparent;
 
     &::before {
       content: "";
@@ -1793,38 +1839,7 @@ main.page-content:has(.band-profile) > .wrapper {
     display: none;
   }
 
-  @media screen and (min-width: 740px) and (max-width: 1080px) {
-    .site-header-inner {
-      padding-inline: 2rem;
-    }
-
-    .logo {
-      width: 110px;
-    }
-
-    .logo-bang {
-      width: 80px;
-      margin-left: -1.5rem;
-    }
-
-    .site-nav-primary {
-      gap: 1rem;
-
-      .page-link {
-        font-size: 1.5rem;
-      }
-    }
-
-    .site-nav {
-      margin-left: 2rem;
-    }
-
-    .tickets-cta {
-      font-size: 1.5rem;
-    }
-  }
-
-  @media screen and (max-width: 739px) {
+  @media screen and (max-width: 1080px) {
     & {
       z-index: 4;
     }
@@ -1980,15 +1995,8 @@ main.page-content:has(.band-profile) > .wrapper {
         line-height: 1;
 
         &:not(.tickets-cta)::after {
-          content: "↗";
-          color: $coral;
-          font-family: sans-serif;
-          font-size: 0.6em;
-          transition: transform 160ms ease;
-        }
-
-        &:not(.tickets-cta):hover::after {
-          transform: translate(3px, -2px);
+          content: none;
+          display: none;
         }
       }
 

@@ -9,7 +9,7 @@ ffo: ["Wednesday", "Swirlies", "Alvvays"]
 img: "queenpin"
 photo_dir: "2027"
 instagram: "queenpinband"
-spotify: "ocAiSk8lQoKdaxOa1BIylQ"
+spotify: "23ri6TnRuGDalwy9OXJbAn"
 bandcamp: "queenpin"
 apple: null
 y: 0

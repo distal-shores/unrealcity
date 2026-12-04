@@ -3,13 +3,13 @@ name: "Rainbows End"
 layout: band
 location: "vancouver"
 when:
-members: ["Raasika (Guitar, Vocals)", "Nick (Guitar, Vocals)", "Banafshe (synth, tambo)", "Nicole (bass)", "Jonelle (Drums)"]
+members: ["Raasika (guitar, vocals)", "Nick (guitar, vocals)", "Banafshe (synth, tambo)", "Nicole (bass)", "Jonelle (drums)"]
 genres: ["Indie", "Alternative Rock"]
 ffo: ["Liz Phair", "Dinosaur Jr", "Teenage Fanclub"]
 img: "rainbows_end"
 photo_dir: "2027"
 instagram: "rainbows__end"
-spotify: "lT1DknNJTeufhiWUEw-a8A"
+spotify: "548NVyZzPPa9uYItuG8Sgg"
 bandcamp: "rainbowsendrulez"
 apple: null
 y: 0

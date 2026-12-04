@@ -4,13 +4,13 @@ layout: band
 location: "Vancouver"
 when:
 members: ["Matías Roden (Songwriter, Co-Producer, Vocals, Keyboards, Sampler)"]
-genres: ["electronic", "New Wave"]
+genres: ["Electronic", "New Wave", "Post-rock"]
 ffo: ["Depeche Mode", "Years & Years", "The Knife"]
 img: "matias_roden"
 photo_dir: "2027"
 img_ext: "jpeg"
 instagram: "matiasroden"
-spotify: "XlP2ic2sSRy3ydQRGep9yQ"
+spotify: "5rvQAQehG2tfmaaTI02lQw"
 bandcamp: "matasroden"
 apple: null
 y: 0

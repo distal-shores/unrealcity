@@ -3,13 +3,13 @@ name: "Softhead"
 layout: band
 location: "vancouver"
 when:
-members: ["Ian Fildes (guitar)", "Sophia Castellarin (bass)", "Hugo Rigby (guitar", "vocals)\"", "Vallen Koscheev (drums)"]
+members: ["Ian Fildes (guitar)", "Sophia Castellarin (bass)", "Hugo Rigby (guitar", "vocals)", "Vallen Koscheev (drums)"]
 genres: ["Alternative Rock", "folk"]
 ffo: ["Big Thief", "Grizzly Bear", "The Walkman"]
 img: "softhead"
 photo_dir: "2027"
 instagram: "softheadmusic"
-spotify: "jqUoit74QCCNtzQDvLkMpg"
+spotify: "1pSpQiVLgUkuLE3DwyhaC7"
 bandcamp: "softhead"
 apple: null
 y: 0

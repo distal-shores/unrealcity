@@ -60,7 +60,6 @@ homepage: true
         <div class="home-plan-copy">
             <h2 id="home-plan-title">Plan Your Festival</h2>
             <nav aria-label="Festival planning links">
-                <a href="{{ '/faq/' | relative_url }}">Venues</a>
                 <a href="{{ '/equity-accessibility-policy/' | relative_url }}">Accessibility</a>
                 <a href="{{ '/faq/' | relative_url }}">FAQ</a>
             </nav>

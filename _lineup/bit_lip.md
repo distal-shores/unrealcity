@@ -14,3 +14,4 @@ bandcamp: null
 apple: null
 y: 0
 ---
+Bit Lip is a brand new Vancouver pop-punk band helmed by Megan Emanuel and Dan Ponich.

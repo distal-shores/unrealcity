@@ -9,7 +9,7 @@ ffo: ["Ben Howard", "Big Thief", "John Martyn"]
 img: "tomato_trader"
 photo_dir: "2027"
 instagram: "tomato.trader"
-spotify: "EycBBqi1SYKWFCvfpPosUg"
+spotify: "1VkeImq3cLQWOkBKw4xXjY"
 bandcamp: "tomatotrader"
 apple: null
 y: 0

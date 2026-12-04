@@ -7,7 +7,7 @@ location: "Vancouver"
 when: "thursday"
 members: ["Jen Clement (vocals, guitar)", "Geoff Reith (banjo)", "Jay Arner (drums)", "Dan Forrest (bass)"]
 genres: ["alternative", "country", "twangy"]
-ffo: ["Skullcrusher"]
+ffo: ["Skullcrusher","The Courtneys","The Sadies"]
 img: "bigrig"
 photo_dir: "2027"
 instagram: "lilbigassrig"

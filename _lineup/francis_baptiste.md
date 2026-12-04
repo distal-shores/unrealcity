@@ -5,7 +5,7 @@ location: "Vancouver"
 when:
 members: ["Francis Baptiste (vocals, guitar)", "Rob Thomson (bass)", "Max Ley (drums)", "Gavin Harper (Pedal Steel)"]
 genres: ["post-punk", "post-hardcore"]
-ffo: ["folk rock"]
+ffo: ["Tragically Hip", "Neil Young", "Sky Wallace"]
 img: "francis_baptiste"
 photo_dir: "2027"
 instagram: "francisbaptistemusic"

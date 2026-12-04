@@ -9,8 +9,10 @@ ffo: ["Devo", "Parquet courts", "Each Other"]
 img: "thespian"
 photo_dir: "2027"
 instagram: "thespian.insta"
-spotify: "Jz_skS1LSxWGqWNTgrOPlQ"
+spotify: "4wjlHPA40aIGvPSBuWu7i5"
 bandcamp: "thespiantracks"
 apple: null
 y: 0
 ---
+
+Thespian is a Vancouver-based post-punk band--more info to follow!

@@ -15,3 +15,5 @@ bandcamp: null
 apple: "1806904260"
 y: 0
 ---
+
+Teltales is a folk, singer-songwriter duo from North Vancouver, BC looking to play cozy local venues.

@@ -4,12 +4,12 @@ layout: band
 location: "New Westminster"
 when:
 members: ["Chris Maller (vocals)", "Caleb Liu (rhythm guitar)", "Paco Estrada (lead guitar)", "Lauren Stangier (bass)", "Clement Hii (drums)"]
-genres: ["rock"]
+genres: ["rock","hard rock","grunge"]
 ffo: ["Alter Bridge", "Pearl Jam", "Tremonti"]
 img: "in_pieces"
 photo_dir: "2027"
 instagram: "officialinpieces"
-spotify: "5TmrsQ5qZHRzdOCirkScnV"
+spotify: "4dxIHcIC0YAKSQ6GuMOciZ"
 bandcamp: null
 apple: null
 y: 0

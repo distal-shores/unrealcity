@@ -14,3 +14,5 @@ bandcamp: "guile1312"
 apple: null
 y: 0
 ---
+
+Brutal, nasty punk from Vancouver

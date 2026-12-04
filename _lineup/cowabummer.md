@@ -14,3 +14,5 @@ bandcamp: "cowabummer"
 apple: null
 y: 0
 ---
+
+Real emo from Vancouver.
